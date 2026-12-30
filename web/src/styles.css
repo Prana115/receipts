@@ -1,0 +1,90 @@
+:root {
+  --desk: #0d4f4a;
+  --ink: #14211f;
+  --muted: #55655f;
+  --line: #cfd9d5;
+  --marker: #ffe45c;
+  --bad: #a3271d;
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+  color: var(--ink);
+  background: #eef3f1;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { line-height: 1.12; text-wrap: balance; margin: 0 0 0.75rem; }
+.muted { color: var(--muted); }
+.error { color: var(--bad); font-weight: 600; }
+.notice { background: var(--marker); color: var(--ink); padding: 0.6rem 0.9rem; border-radius: 6px; max-width: 44rem; }
+:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+
+button { font: inherit; font-weight: 600; cursor: pointer; color: #fff; background: var(--desk); border: 2px solid var(--desk); border-radius: 6px; padding: 0.5rem 1rem; }
+button.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+button:hover:not(:disabled) { filter: brightness(1.15); }
+button.quiet:hover:not(:disabled) { filter: none; border-color: var(--desk); }
+button:disabled { opacity: 0.5; cursor: default; }
+input, textarea, select { font: inherit; font-weight: 400; color: inherit; width: 100%; padding: 0.55rem 0.7rem; background: #fff; border: 1px solid var(--muted); border-radius: 6px; }
+label { display: grid; gap: 0.3rem; font-weight: 600; }
+
+.setup { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+.setup h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); letter-spacing: -0.02em; }
+.setup h2 { margin-top: 3.5rem; }
+.lede { font-size: 1.2rem; }
+form { display: grid; gap: 1.25rem; justify-items: start; }
+form > * { width: 100%; }
+form > button { width: auto; }
+.interviews { list-style: none; padding: 0; margin: 0; }
+.interviews li { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+
+.review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); min-height: 100vh; }
+.review header { grid-column: 1 / -1; display: flex; gap: 2rem; justify-content: space-between; align-items: start; padding: 1.75rem 2rem; background: var(--desk); color: #fff; }
+.review h1 { font-size: 1.75rem; max-width: 40rem; }
+.review header p { margin: 0.25rem 0 0; }
+.review header .notice { margin-top: 0.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: end; flex: 0 0 22rem; }
+.actions button { background: #fff; color: var(--desk); border-color: #fff; }
+.actions button.quiet { background: transparent; color: #fff; border-color: #ffffff80; }
+.actions button.quiet:hover { border-color: #fff; }
+
+.insights { display: grid; gap: 1.75rem; align-content: start; padding: 2rem; }
+/* Each insight is a slip of paper, torn along the bottom. */
+.slip { background: #fff; padding: 1.25rem 1.5rem 2rem; max-width: 46rem;
+  --tooth: 12px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--tooth) 51% repeat-x,
+        linear-gradient(#000 0 0) top / 100% 50% no-repeat; }
+.slip.drop { opacity: 0.55; }
+.slip textarea { font-size: 1.3rem; font-weight: 650; line-height: 1.25; border: 1px solid transparent; padding: 0.25rem; margin-left: -0.3rem; resize: none; field-sizing: content; }
+.slip textarea:hover { border-color: var(--line); }
+.slip h2 { font-size: 1rem; margin: 1rem 0 0; }
+.slip ul { list-style: none; margin: 0; padding: 0; }
+.strength { margin: 0.25rem 0 0.75rem; font-weight: 600; }
+.voices-2 { color: var(--desk); }
+.voices-1 { color: #8a5200; }
+.voices-0 { color: var(--bad); }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1.25rem; }
+
+.quote { padding: 0.65rem 0; border-top: 1px dashed var(--line); display: grid; gap: 0.2rem; justify-items: start; }
+.words { font-family: "IBM Plex Mono", monospace; font-size: 0.92rem; text-align: left; }
+button.words { font-weight: 400; background: none; border: 0; border-radius: 2px; padding: 0; color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
+button.words:hover:not(:disabled) { filter: none; text-decoration-color: var(--ink); }
+button.words[aria-pressed="true"] { background: var(--marker); text-decoration: none; }
+.missing .words, .interviewer .words, .too_short .words { text-decoration: line-through; text-decoration-color: var(--bad); }
+.source { font-size: 0.9rem; color: var(--muted); }
+.source strong { color: var(--bad); }
+.fix { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.95rem; }
+.fix button { padding: 0.2rem 0.6rem; }
+
+aside { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; background: #fff; border-left: 1px solid var(--line); }
+aside ol { list-style: none; margin: 0; padding: 0 0.5rem 0 0; overflow-y: auto; position: relative; flex: 1; }
+aside li { padding: 0.5rem 0; }
+aside .asked { color: var(--muted); }
+mark { background: var(--marker); color: var(--ink); padding: 0.1em 0; }
+
+@media (max-width: 860px) {
+  .review { grid-template-columns: minmax(0, 1fr); }
+  .review header { flex-direction: column; padding: 1.25rem; }
+  .actions { flex: none; justify-content: start; }
+  .insights { padding: 1.25rem; }
+  /* The transcript stays in reach at the bottom while you go through the slips. */
+  aside { order: 3; top: auto; bottom: 0; height: 40vh; padding: 0.9rem 1.25rem; border-left: 0; border-top: 2px solid var(--desk); }
+}
