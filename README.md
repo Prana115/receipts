@@ -72,4 +72,6 @@ The heart of it is [`core/verify.ts`](core/verify.ts). It compares words, ignori
 - Participants' names are left out of what is sent to the model only where they label a turn. Names inside the conversation are not removed.
 - Transcripts must have a speaker name at the start of each turn.
 
-Built with TypeScript, React, Fastify, Zod, Vitest and the Claude API, with help from Claude Code.
+Built with TypeScript, React, Fastify, Zod, Vitest and the Claude API.
+
+Built by Prana with assistance from Claude Code.
