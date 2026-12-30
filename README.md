@@ -73,5 +73,3 @@ The heart of it is [`core/verify.ts`](core/verify.ts). It compares words, ignori
 - Transcripts must have a speaker name at the start of each turn.
 
 Built with TypeScript, React, Fastify, Zod, Vitest and the Claude API.
-
-Built by Prana with assistance from Claude Code.
