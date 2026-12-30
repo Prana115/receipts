@@ -24,3 +24,15 @@ export function toMarkdown(question: string, insights: CheckedInsight[], intervi
   }
   return out.join("\n");
 }
+
+/** "How do people study?" becomes "how-do-people-study.md", which is safe on every system. */
+export function reportFileName(question: string): string {
+  const name = question
+    .normalize("NFKD") // splits é into e and an accent, and the next line drops the accent
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .slice(0, 60)
+    .replace(/^-+|-+$/g, "");
+  return `${name || "report"}.md`;
+}

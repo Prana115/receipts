@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { strength, toMarkdown } from "../../core/report.ts";
+import { reportFileName, strength, toMarkdown } from "../../core/report.ts";
 import type { CheckedQuote, Interview, Span } from "../../core/types.ts";
 import { useRealWords as acceptRealWords, voices } from "../../core/verify.ts";
+import { downloadText } from "./download.ts";
 import type { Project, ReviewedInsight } from "./project.ts";
 
 interface Props {
@@ -25,9 +26,11 @@ export function Review({ project, onChange, onClose }: Props) {
     onChange({ ...project, insights: insights.map((i) => (i.id === id ? change(i) : i)) });
   }
 
+  const report = () => toMarkdown(project.question, kept, interviews);
+
   async function copyReport() {
     try {
-      await navigator.clipboard.writeText(toMarkdown(project.question, kept, interviews));
+      await navigator.clipboard.writeText(report());
       setMessage("Copied. Paste it into your report.");
     } catch {
       setMessage("Your browser blocked copying. Allow clipboard access and try again.");
@@ -52,6 +55,11 @@ export function Review({ project, onChange, onClose }: Props) {
           <button disabled={kept.length === 0} onClick={copyReport}>
             {kept.length === 0 ? "Keep an insight to export" : `Copy report (${kept.length} kept)`}
           </button>
+          {kept.length > 0 && (
+            <button className="quiet" onClick={() => downloadText(reportFileName(project.question), report())}>
+              Download report
+            </button>
+          )}
           <button className="quiet" onClick={() => {
             if (project.isSample || leaving) onClose();
             else {

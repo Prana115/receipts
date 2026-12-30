@@ -34,7 +34,7 @@ Choose **Open the sample project**. It works without an API key: the interviews 
 | Has fewer than three words | Does not count. It would match almost anywhere. |
 | Is nowhere in the interviews | Struck out. |
 
-An insight is labelled by how many **people** support it, not how many quotes, and one with no real quote cannot be kept. The exported report contains only words that were really said.
+An insight is labelled by how many **people** support it, not how many quotes, and one with no real quote cannot be kept. The report, which you can copy or download as Markdown, contains only words that were really said.
 
 ## How it works
 

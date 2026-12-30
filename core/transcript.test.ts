@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { checkDraft } from "./verify.ts";
-import { toMarkdown } from "./report.ts";
+import { reportFileName, toMarkdown } from "./report.ts";
 import { guessInterviewer, parseTranscript } from "./transcript.ts";
 import { sampleDraft, sampleInterviews, sampleQuestion } from "./sample.ts";
 
@@ -28,4 +28,10 @@ it("exports only words that were really said", () => {
   expect(report).toContain("Evidence against:");
   expect(report).not.toContain("download that app today");
   expect(report).not.toContain("too noisy for you");
+});
+
+it("names the report after the question, whatever is in it", () => {
+  expect(reportFileName(sampleQuestion)).toBe("how-do-commuter-students-find-somewhere-to-study-between-cla.md");
+  expect(reportFileName("Why/when: café visits?")).toBe("why-when-cafe-visits.md");
+  expect(reportFileName("../..")).toBe("report.md");
 });
